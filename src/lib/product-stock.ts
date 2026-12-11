@@ -1,3 +1,5 @@
+import { zebraHc201Hc501Products, zebraHc201Hc501Accessories } from '@/data/zebra-hc201-hc501-products'
+import { bradyPa45Products, bradyPa45Accessories } from '@/data/brady-pa45-products'
 import { sunmiProducts, sunmiAccessories } from '@/data/sunmi-products'
 import { zebraKc401Products, zebraKc401Accessories } from '@/data/zebra-kc401-products'
 import { cipherlabProducts, cipherlabAccessories } from '@/data/cipherlab-products'
@@ -71,6 +73,8 @@ import type { StockInfo } from '@/lib/ingram'
  * nadal używają statycznych priceFrom z products.ts.
  */
 export const LIVE_OFFER_SLUGS = new Set([
+  ...zebraHc201Hc501Products.map(p => p.slug), ...zebraHc201Hc501Accessories.map(p => p.slug),
+  ...bradyPa45Products.map(p => p.slug), ...bradyPa45Accessories.map(p => p.slug),
   ...sunmiProducts.map(p => p.slug), ...sunmiAccessories.map(p => p.slug),
   ...zebraKc401Products.map(p => p.slug), ...zebraKc401Accessories.map(p => p.slug),
   ...cipherlabProducts.map(p => p.slug), ...cipherlabAccessories.map(p => p.slug),

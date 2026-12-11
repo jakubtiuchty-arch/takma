@@ -1,0 +1,85 @@
+{
+  "results": [
+    {
+      "partNumber": "PA45S0000B12",
+      "found": true,
+      "price": 3035.04,
+      "priceBrutto": 3733.1,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 3,
+      "totalStock": 3,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (3 szt.)",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    },
+    {
+      "partNumber": "PA45S0000D02",
+      "found": true,
+      "price": 3150.46,
+      "priceBrutto": 3875.07,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 20,
+      "totalStock": 20,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (20 szt.)",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    },
+    {
+      "partNumber": "PA45L0000B12",
+      "found": true,
+      "price": 3547.78,
+      "priceBrutto": 4363.77,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 3,
+      "totalStock": 3,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (3 szt.)",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    },
+    {
+      "partNumber": "PA45L0000D02",
+      "found": true,
+      "price": 3682.43,
+      "priceBrutto": 4529.39,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 30,
+      "totalStock": 30,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (30 szt.)",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    },
+    {
+      "partNumber": "PA45S0001D02",
+      "found": true,
+      "price": 3261.41,
+      "priceBrutto": 4011.53,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 0,
+      "totalStock": 0,
+      "availability": "unavailable",
+      "deliveryText": "Niedostepny",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    },
+    {
+      "partNumber": "PA45L0001D02",
+      "found": true,
+      "price": 3811.94,
+      "priceBrutto": 4688.69,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 0,
+      "totalStock": 0,
+      "availability": "unavailable",
+      "deliveryText": "Niedostepny",
+      "lastSync": "2026-12-11T06:02:49.616Z"
+    }
+  ],
+  "count": 6,
+  "found": 6,
+  "_source": "live"
+}

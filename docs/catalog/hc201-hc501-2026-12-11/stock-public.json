@@ -1,0 +1,98 @@
+{
+  "results": [
+    {
+      "partNumber": "HC2010-0H3R6BH00-A6",
+      "found": true,
+      "price": 3480.98,
+      "priceBrutto": 4281.61,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 98,
+      "totalStock": 98,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (98 szt.)",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC201G-3H3R6BH00-A6",
+      "found": true,
+      "price": 3743.44,
+      "priceBrutto": 4604.43,
+      "stockPL": 0,
+      "stockDE": 39,
+      "inDelivery": 50,
+      "totalStock": 89,
+      "availability": "available",
+      "deliveryText": "Dostepny \u2014 wysylka 2-3 dni (39 szt.)",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC2010-0H3R4BH00-A6",
+      "found": true,
+      "price": 4033.51,
+      "priceBrutto": 4961.22,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 0,
+      "totalStock": 0,
+      "availability": "unavailable",
+      "deliveryText": "Niedostepny",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC5010-0H5R41H21-A6",
+      "found": true,
+      "price": 4668.96,
+      "priceBrutto": 5742.82,
+      "stockPL": 0,
+      "stockDE": 49,
+      "inDelivery": 50,
+      "totalStock": 99,
+      "availability": "available",
+      "deliveryText": "Dostepny \u2014 wysylka 2-3 dni (49 szt.)",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC5010-0H5R41H23-A6",
+      "found": true,
+      "price": 4848.51,
+      "priceBrutto": 5963.67,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 0,
+      "totalStock": 0,
+      "availability": "unavailable",
+      "deliveryText": "Niedostepny",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC501G-3H5R41H23-A6",
+      "found": true,
+      "price": 5110.97,
+      "priceBrutto": 6286.49,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 0,
+      "totalStock": 0,
+      "availability": "unavailable",
+      "deliveryText": "Niedostepny",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    },
+    {
+      "partNumber": "HC501G-3H5R41H21-A6",
+      "found": true,
+      "price": 4931.42,
+      "priceBrutto": 6065.65,
+      "stockPL": 0,
+      "stockDE": 0,
+      "inDelivery": 197,
+      "totalStock": 197,
+      "availability": "on-order",
+      "deliveryText": "W dostawie (197 szt.)",
+      "lastSync": "2026-12-11T06:15:38.853Z"
+    }
+  ],
+  "count": 7,
+  "found": 7,
+  "_source": "live"
+}

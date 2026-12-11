@@ -461,3 +461,19 @@ A: Tak, oferujemy bezpłatne doradztwo techniczne niezależnie od producenta. Ko
 - [Getac S510AD](https://www.takma.com.pl/produkt/getac-s510ad) (PN SX176A34SDXX, klawiatura DE): 15,6″ Full HD 1000 nitów, AMD Ryzen AI 5 340 z NPU do 50 TOPS (Copilot+ PC), 16/256 GB, Wi-Fi 7, USB4, kamera Windows Hello, bateria 6900 mAh, 2,35 kg.
 - [Getac S410 G5](https://www.takma.com.pl/produkt/getac-s410-g5) (PN ST2D6AQ4JDXX DE i 4 inne, klawiatury DE i UK): 14″ 1000 nitów z dotykiem, Intel Core i5 albo i7 13. generacji, 16 GB RAM, 256/512 GB, Wi-Fi 6E, wersja z 4G LTE i GPS, wersje z portami RS-232 i VGA, klawiatura odporna na zachlapanie, bateria 6900 mAh, kieszeń multimedialna na baterię 4200 mAh, 2,38 kg.
 - Akcesoria do laptopów Getac (wersje EU): baterie, ładowarki 2- i 8-gniazdowe, zasilacze 65, 90 i 120 W, zasilacz USB-C 100 W, zasilacze samochodowe 120 W (z wtykiem zapalniczki i do podłączenia na stałe), stacje biurkowe, stacja USB-C DS100, napęd DVD do S510, torby, folie ochronne, rysik, pasek na ramię i uchwyt do V120. MIL-STD-461G w B360 i V120 wymaga zasilacza MIL-STD-461 90 W GAAGE5 sprzedawanego osobno.
+
+## Brady PA45 (Honeywell) — mobilna drukarka etykiet
+
+- Karta PA45S / PA45L: https://www.takma.com.pl/produkt/brady-pa45
+- 6 konfiguracji PN: PA45S0000B12, PA45S0000D02, PA45L0000B12, PA45L0000D02, PA45S0001D02, PA45L0001D02. Standard lub linerless; Bluetooth albo Wi-Fi 6/6E zależnie od PN.
+- Druk termiczny 203 dpi, do 127 mm/s i 108 mm szerokości nadruku. Rolka PA45S do 58 mm, PA45L do 68 mm; papier szerokości 51–111 mm. Bateria 6800 mAh, IP54. Wskazane PN bez UHF RFID i odklejaka.
+- Na karcie: tabela cen i dostępności według PN, specyfikacja, FAQ oraz 14 osobnych kart akcesoriów. Zasilacz i przewód USB-C dobierane osobno.
+- Dokumenty: https://www.takma.com.pl/datasheets/brady-pa45-datasheet-en.pdf oraz https://www.takma.com.pl/datasheets/brady-pa45-accessories-guide-en.pdf
+
+## Zebra HC201 i HC501 — terminale dla ochrony zdrowia
+
+- [Zebra HC201](https://www.takma.com.pl/produkt/zebra-hc201): Android, Wi-Fi 7 lub 5G według PN, SR500, 6/64 albo 8/128 GB, ekran 6 cali 450 nitów, aparaty 16/5 MP, bateria 3800 mAh. Trzy konfiguracje: HC2010-0H3R6BH00-A6, HC201G-3H3R6BH00-A6, HC2010-0H3R4BH00-A6.
+- [Zebra HC501](https://www.takma.com.pl/produkt/zebra-hc501): Android, Wi-Fi 7 lub 5G według PN, SR500, 8/128 GB, ekran 6 cali 600 nitów, aparaty 50/5 MP, bateria 3800 mAh z True Hot Swap. Cztery konfiguracje: HC5010-0H5R41H21-A6, HC5010-0H5R41H23-A6, HC501G-3H5R41H23-A6, HC501G-3H5R41H21-A6.
+- Obudowy do dezynfekcji dopuszczonymi środkami, IP65/IP68. Karty zawierają 28 zgodnych akcesoriów z własnymi kartami, wymagania zasilania oraz lokalne PDF producenta.
+- [Terminale dla służby zdrowia](https://www.takma.com.pl/terminale-dla-sluzby-zdrowia)
+- [Przewodnik akcesoriów HC201 / HC501](https://www.takma.com.pl/datasheets/zebra-hc201-hc501-accessories-en.pdf)

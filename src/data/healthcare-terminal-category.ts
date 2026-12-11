@@ -31,7 +31,7 @@ export const healthcareTerminalCategory: Subcategory = {
 }
 
 export const healthcareTerminalContent: SubcategoryRichContent = {
-  updatedAt: '2026-10-25',
+  updatedAt: '2026-12-11',
   sectionHeadings: {
     technicalDeepDive: 'Obudowa, czyszczenie i ładowanie',
     useCases: 'Zastosowania w placówce',
@@ -40,7 +40,7 @@ export const healthcareTerminalContent: SubcategoryRichContent = {
   },
   definition: {
     heading: 'Czym różni się terminal dla służby zdrowia od zwykłego terminala mobilnego?',
-    content: 'Terminal dla służby zdrowia, nazywany też terminalem medycznym lub komputerem mobilnym dla szpitala, ma przede wszystkim obudowę przygotowaną do częstej dezynfekcji. Wszyscy czterej producenci tej kategorii opisują obudowy swoich modeli jako przygotowane do dezynfekcji, ale podają różne zakresy środków. Zebra wykonuje HC20, HC25, HC50 i HC55 z tworzyw przeznaczonych dla ochrony zdrowia, dopuszczonych do ponad 30 chusteczek i środków dezynfekcyjnych, a port USB-C zamyka zaślepką. Honeywell przygotował obudowę i złącza CT37 HC do czyszczenia 46 dopuszczonymi środkami. Datalogic publikuje dla Memor 12 HC i Memor 17 HC listę środków, która obejmuje terminal, osłonę i ładowarki. CipherLab przetestował RS38H z ponad 24 środkami czyszczącymi, w tym z alkoholem izopropylowym, oraz ze sterylizacją światłem UV-C.\n\nPozostałe cechy zależą od producenta. Czerwony przycisk alarmowy w obudowie mają terminale Zebra HC2X/HC5X i CipherLab RS38H. W Datalogic Memor 12 HC i 17 HC wezwanie alarmowe uruchamia się przyciskiem programowalnym albo gestem. Honeywell CT37 HC nie ma przycisku alarmowego, ma natomiast przycisk PTT. Skaner Zebra SE4720 ma białe oświetlenie i zielony celownik LED. Datalogic Memor HC potwierdza odczyt zielonym punktem Green Spot. Honeywell CT37 HC ma silnik N6700 do małych etykiet na opaskach i lekach.',
+    content: '[Zebra HC201](/produkt/zebra-hc201) i [Zebra HC501](/produkt/zebra-hc501) dodają Wi-Fi 7 oraz warianty 5G według PN. HC201 ma aparat 16 MP i ekran 450 nitów. HC501 ma aparat 50 MP, ekran 600 nitów i True Hot Swap. Oba modele korzystają ze skanera SR500 w konfiguracjach dostępnych na kartach.\n\nTerminal dla służby zdrowia, nazywany też terminalem medycznym lub komputerem mobilnym dla szpitala, ma przede wszystkim obudowę przygotowaną do częstej dezynfekcji. Wszyscy czterej producenci tej kategorii opisują obudowy swoich modeli jako przygotowane do dezynfekcji, ale podają różne zakresy środków. Zebra wykonuje HC20, HC25, HC50 i HC55 z tworzyw przeznaczonych dla ochrony zdrowia, dopuszczonych do ponad 30 chusteczek i środków dezynfekcyjnych, a port USB-C zamyka zaślepką. Honeywell przygotował obudowę i złącza CT37 HC do czyszczenia 46 dopuszczonymi środkami. Datalogic publikuje dla Memor 12 HC i Memor 17 HC listę środków, która obejmuje terminal, osłonę i ładowarki. CipherLab przetestował RS38H z ponad 24 środkami czyszczącymi, w tym z alkoholem izopropylowym, oraz ze sterylizacją światłem UV-C.\n\nPozostałe cechy zależą od producenta. Czerwony przycisk alarmowy w obudowie mają terminale Zebra HC2X/HC5X i CipherLab RS38H. W Datalogic Memor 12 HC i 17 HC wezwanie alarmowe uruchamia się przyciskiem programowalnym albo gestem. Honeywell CT37 HC nie ma przycisku alarmowego, ma natomiast przycisk PTT. Skaner Zebra SE4720 ma białe oświetlenie i zielony celownik LED. Datalogic Memor HC potwierdza odczyt zielonym punktem Green Spot. Honeywell CT37 HC ma silnik N6700 do małych etykiet na opaskach i lekach.',
   },
   comparisonTable: {
     heading: 'Porównanie terminali dla służby zdrowia',

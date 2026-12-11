@@ -66,6 +66,8 @@ import { rfd90Products, rfd90Accessories } from './rfd90-products'
 import { rfd40Products, rfd40Accessories } from './rfd40-products'
 import { rfidSledCategory } from './rfid-sled-category'
 import { bradyRt710Products, bradyRt710Accessories } from './brady-rt710-products'
+import { bradyPa45Products, bradyPa45Accessories } from './brady-pa45-products'
+import { zebraHc201Hc501Products, zebraHc201Hc501Accessories } from './zebra-hc201-hc501-products'
 import { bradyLabelPrinters } from './brady-label-printers'
 import { bradyM21Kasety } from './brady-m21-kasety'
 import { bradyM45Kasety } from './brady-m45-kasety'
@@ -95749,7 +95751,16 @@ for (const subcategory of subcategories) {
   }
 }
 
+// PA45 występuje w kartach mobilnych i termicznych; akcesoria mają własne karty.
+for (const subcategory of subcategories) {
+  const additions = [...bradyPa45Products, ...bradyPa45Accessories, ...zebraHc201Hc501Products, ...zebraHc201Hc501Accessories].filter(product => product.subcategoryIds?.includes(subcategory.id))
+  subcategory.productIds = Array.from(new Set([...subcategory.productIds, ...additions.map(product => product.id)]))
+  subcategory.productCount = subcategory.productIds.length
+}
+
 const rawProductList: Product[] = [
+  ...zebraHc201Hc501Products, ...zebraHc201Hc501Accessories,
+  ...bradyPa45Products, ...bradyPa45Accessories,
   ...satoIndustrialProducts,
   ...datalogicGryphonProducts, ...datalogicScannerAccessories, ...datalogicPowerScanProducts, ...datalogicPowerScanAccessories, ...datalogicAdditionalScanners, ...datalogicAdditionalAccessories, ...datalogicMagellanProducts, ...datalogicMagellanAccessories, ...counterScannerProducts, ...counterScannerAccessories,
   ...unitechRp300Products, ...unitechRp300Accessories,
@@ -96071,6 +96082,16 @@ for (const [id, adapterId] of Object.entries({
 })) {
   const terminal = rawProductList.find(product => product.id === id)
   if (terminal) terminal.relatedAccessories = Array.from(new Set([...(terminal.relatedAccessories ?? []), adapterId]))
+}
+
+// Zgodność potwierdzona w przewodniku HC201 / HC501 z listopada 2026.
+for (const id of ["zebra-battery-hc2l5l", "zebra-cable-usbc-et4x", "zebra-tc201-pwr-wua5v45w1eu", "zebra-tc201-pwr-bga12v150w1ww", "zebra-tc201-50-16000-220r", "zebra-tc201-crd-scbase-01", "zebra-tc201-brkt-scrd-smrk-01", "zebra-handstrap-hc2l5l", "zebra-usbc-plug-hc2l5l", "zebra-tc201-crd-tc2l-1snws-01", "zebra-psu-50w", "zebra-et6x-cbl-dc-388a2-01"]) {
+  const accessory = rawProductList.find(product => product.id === id)
+  if (!accessory) continue
+  accessory.description += '\n\n## Zebra HC201 / HC501\n\nTen numer PN jest również zgodny z [Zebra HC201](/produkt/zebra-hc201) i [Zebra HC501](/produkt/zebra-hc501). Wymagania zasilania oraz zawartość zestawu zależą od wybranej stacji.'
+  accessory.specifications.push({ name: 'Dodatkowa zgodność', value: 'Zebra HC201 / HC501' })
+  if (id === 'zebra-battery-hc2l5l') accessory.name = 'Bateria Zebra HC — 3800 mAh, BLE'
+  accessory.updatedAt = '2026-12-11'
 }
 
 export const products: Product[] = rawProductList
