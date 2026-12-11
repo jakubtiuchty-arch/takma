@@ -29,3 +29,4 @@ Cennik, rabaty, koszty zakupu i szczegółowy audyt są przechowywane poza repoz
 - Kontrola całego publicznego API: 4765/4765 cen, zerowe stany fizyczne, brak pól zakupu.
 - SSR i cena brutto w schema: M210, M61-R6010, M21-750-499; zgodne ceny i terminy obu feedów.
 - W karcie głowicy Wraptor poprawiono identyfikator z opisu części na numer artykułu Brady `060704`.
+- Nagłówek ceny minimalnej kategorii nakłada bieżące oferty Brady poza godzinnym cache'em dystrybutorów; kontrola lokalna: od 446 zł.

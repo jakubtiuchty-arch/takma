@@ -1,3 +1,4 @@
+import { getBradyStock } from '@/lib/brady-offers'
 import { Fragment } from 'react'
 import { unstable_cache } from 'next/cache'
 import Link from 'next/link'
@@ -205,7 +206,7 @@ async function najnizszaCenaNaZywo(produkty: Product[]): Promise<number | null> 
     const dane = new Map((await wierszeCenMarki(numery)).map(w => [w.partNumber, w]))
     const ceny: number[] = []
     for (const p of produkty) {
-      const wiersze = catalogPartNumbers(p).map(pn => dane.get(pn)).filter((w): w is StockInfo => !!w?.found)
+      const wiersze = catalogPartNumbers(p).map(pn => getBradyStock(pn) ?? dane.get(pn)).filter((w): w is StockInfo => !!w?.found)
       const naStanie = wiersze.filter(w => jestNaStanie(w))
       const zCena = (naStanie.length ? naStanie : wiersze).map(w => w.price).filter((c): c is number => !!c && c > 0)
       if (zCena.length) ceny.push(Math.min(...zCena))
