@@ -4,6 +4,10 @@ import uniformBounds from '@/data/product-image-uniform-bounds.json'
 
 /** Match the front HC terminal photos to the visible height of Zebra HC55. */
 export function getProductImageScaleStyle(src: string): CSSProperties | undefined {
+  // PA45: dokładnie 20% mniejszy obraz w galerii i kafelkach, z oryginalnego zdjęcia.
+  if (/\/brady-pa45-[12]\.png$/.test(src)) {
+    return { transform: 'scale(0.8)', transformOrigin: 'center' }
+  }
   // Original Zebra photographs have a wide white canvas. Cover crops only that
   // canvas, preserving the complete device and the established visible height.
   if (/\/hc(?:20|25|50|55)-front-original\.jpg$/.test(src)) {
