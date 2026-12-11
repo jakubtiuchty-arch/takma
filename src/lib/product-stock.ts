@@ -1,3 +1,4 @@
+import { getBradyCatalogStock } from './brady-offers'
 import { zebraHc201Hc501Products, zebraHc201Hc501Accessories } from '@/data/zebra-hc201-hc501-products'
 import { bradyPa45Products, bradyPa45Accessories } from '@/data/brady-pa45-products'
 import { sunmiProducts, sunmiAccessories } from '@/data/sunmi-products'
@@ -185,8 +186,10 @@ export const LIVE_OFFER_SLUGS = new Set([
 
 /** Jeden odczyt na render: metadata, JSON-LD i HTML otrzymują ten sam zestaw ofert. */
 export const getProductStock = cache(async (slug: string): Promise<StockInfo[] | undefined> => {
-  if (!LIVE_OFFER_SLUGS.has(slug)) return undefined
   const product = getProductBySlug(slug)
+  const bradyStock = getBradyCatalogStock(product)
+  if (bradyStock) return bradyStock
+  if (!LIVE_OFFER_SLUGS.has(slug)) return undefined
   // Karty bez wariantów (nawijarki i dyspensery Labelmate) mają jeden numer katalogowy
   // w specyfikacji. Bez tej gałęzi lista numerów była pusta i oferta żywa nie powstawała,
   // więc dopisanie slugu wyżej samo z siebie nic by nie dało.

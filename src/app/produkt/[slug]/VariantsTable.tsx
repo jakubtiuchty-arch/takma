@@ -267,7 +267,7 @@ function DesktopRow({ variant, productSlug, productName, productImage, attribute
   attributeKeys: string[]
   rowIndex: number
   mounted: boolean
-  stockData: Map<string, { found: boolean; stockPL: number; stockDE: number; inDelivery: number; incomingDate?: string; availability: 'available' | 'on-order' | 'unavailable'; price?: number; electronicLicense?: boolean }>
+  stockData: Map<string, { found: boolean; stockPL: number; stockDE: number; inDelivery: number; incomingDate?: string; availability: 'available' | 'on-order' | 'unavailable'; price?: number; electronicLicense?: boolean; supplierOrder?: boolean; deliveryText?: string }>
   stockLoading: boolean
   addItem: (item: { id: string; name: string; slug: string; image?: string; partNumber: string; priceNetto?: number }) => void
   isInCart: (id: string) => boolean
@@ -324,6 +324,8 @@ function DesktopRow({ variant, productSlug, productName, productImage, attribute
       <td className="px-3 py-3.5">
         {naZapytanie ? (
           <span className="text-xs text-gray-400">—</span>
+        ) : !stockLoading && stock?.supplierOrder ? (
+          <span className="block max-w-[13rem] text-xs text-gray-700">{stock.deliveryText?.replace('Dostępny — ', '')}</span>
         ) : !stockLoading && stock?.electronicLicense ? (
           <LicenseCell />
         ) : (
@@ -370,7 +372,7 @@ function MobileCard({ variant, productSlug, productName, productImage, attribute
   productImage?: string
   attributeKeys: string[]
   mounted: boolean
-  stockData: Map<string, { found: boolean; stockPL: number; stockDE: number; inDelivery: number; incomingDate?: string; availability: 'available' | 'on-order' | 'unavailable'; price?: number; electronicLicense?: boolean }>
+  stockData: Map<string, { found: boolean; stockPL: number; stockDE: number; inDelivery: number; incomingDate?: string; availability: 'available' | 'on-order' | 'unavailable'; price?: number; electronicLicense?: boolean; supplierOrder?: boolean; deliveryText?: string }>
   stockLoading: boolean
   addItem: (item: { id: string; name: string; slug: string; image?: string; partNumber: string; priceNetto?: number }) => void
   isInCart: (id: string) => boolean
@@ -414,6 +416,9 @@ function MobileCard({ variant, productSlug, productName, productImage, attribute
         ))}
       </div>
 
+      {!stockLoading && !naZapytanie && stock?.supplierOrder && (
+        <p className="text-xs text-gray-700">{stock.deliveryText}</p>
+      )}
       {!stockLoading && !naZapytanie && stock?.electronicLicense && (
         <div className="flex items-center gap-1 text-xs text-gray-600">
           <span className="w-1.5 h-1.5 bg-green-500 rounded-full" />

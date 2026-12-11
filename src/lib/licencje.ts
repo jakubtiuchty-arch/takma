@@ -75,13 +75,13 @@ function zerujStany(row: WierszStanu) {
 }
 
 /**
- * Czy pozycję można kupić od ręki: towar na magazynie (PL lub EU) albo licencja e-mailem.
+ * Czy pozycję można kupić: stan PL/EU, licencja e-mailem albo realizacja u dostawcy.
  * Zastępuje warunek `stockPL + stockDE > 0` w komponentach — bez tego licencja z zerowym
  * stanem wyglądałaby na niedostępną.
  */
-export function jestNaStanie(stock: { stockPL: number; stockDE: number; electronicLicense?: boolean } | undefined | null): boolean {
+export function jestNaStanie(stock: { stockPL: number; stockDE: number; electronicLicense?: boolean; supplierOrder?: boolean } | undefined | null): boolean {
   if (!stock) return false
-  return !!stock.electronicLicense || stock.stockPL + stock.stockDE > 0
+  return !!stock.electronicLicense || !!stock.supplierOrder || stock.stockPL + stock.stockDE > 0
 }
 
 export function czyLicencjaElektroniczna(product: Pick<Product, 'licenseDelivery'> | undefined | null): boolean {

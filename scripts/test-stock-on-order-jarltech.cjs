@@ -8,6 +8,10 @@ async function scenario({ availability = 'on-order', inventory = 9, reject = fal
     jarltechStockCache: { findMany: async () => cachedJarltech ? [{ partNumber: pn, found: true, inventory: 0, lastSync: new Date() }] : [], upsert: async args => args },
   }
   const mocks = {
+    './brady-offers': { getBradyStock: () => undefined },
+    '@/lib/sato-karton': { czyKartonowySato: () => false, przeliczCeneSato: x => x },
+    '@/lib/ceny-pochodne': { dopiszCenyPochodne: x => x, mapaKartonow: () => new Map(), numeryPlanowSerwisowych: () => new Set() },
+    '@/lib/licencje-katalog': { nalozRegulyLicencji: () => {} },
     '@/lib/ingram': { lookupStock: async () => { throw new Error('unexpected Ingram request') } },
     '@/lib/bluestar': { lookupStock: async () => { throw new Error('unexpected BlueStar request') } },
     '@/lib/jarltech': { lookupStock: async pns => { calls.push(pns); if (reject) throw new Error('fixture API failure'); return [{ partNumber: pn, found: true, inventory, incomingQty: 0, totalStock: inventory, availability: inventory ? 'available' : 'unavailable', deliveryText: 'Dostępny w EU' }] } },

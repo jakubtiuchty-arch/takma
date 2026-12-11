@@ -198,7 +198,7 @@ const czesci: Czesc[] = [
       'Zespół głowicy drukującej Brady 060704 widziany z drugiej strony, z taśmami połączeniowymi',
     ],
     specifications: [
-      { name: 'Part Number', value: 'SERV ASSY,PRINTHEAD,WAM' },
+      { name: 'Part Number', value: '060704' },
       { name: 'Numer artykułu Brady', value: '060704' },
       { name: 'Typ', value: 'Zespół głowicy drukującej, część zamienna' },
       { name: 'Narzędzia do wymiany', value: 'klucze imbusowe 7/64" i 5/32"' },

@@ -15,6 +15,7 @@ async function main() {
     jarltechStockCache: { findMany: async () => [], upsert: zapis },
   }
   const mocks = {
+    './brady-offers': { getBradyStock: () => undefined },
     '@/lib/ingram': { lookupStock: dystrybutor },
     '@/lib/bluestar': { lookupStock: dystrybutor },
     '@/lib/jarltech': { lookupStock: dystrybutor },

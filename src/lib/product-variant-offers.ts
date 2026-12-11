@@ -30,6 +30,7 @@ function ofertaZeStanu(row: StockInfo | undefined, url: string, priceValidUntil:
     price: (Math.round(row.price * 123) / 100).toFixed(2),
     priceCurrency: 'PLN',
     priceValidUntil,
+    ...(row.supplierOrder ? { description: row.deliveryText } : {}),
     availability: row.availability === 'available' ? 'https://schema.org/InStock'
       : 'https://schema.org/OutOfStock',
     // Te karty pozwalają zgłosić powiadomienie, nie złożyć zamówienia bez zapasu.

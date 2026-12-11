@@ -184,6 +184,15 @@ export default function StockInfo({ partNumbers }: StockInfoProps) {
 
   if (!firstWithStock) return null
 
+  if (firstWithStock.supplierOrder) {
+    return (
+      <div className="mt-3 flex items-center gap-2 text-sm text-gray-700">
+        <span className="h-2 w-2 shrink-0 rounded-full bg-green-500" />
+        <span>{firstWithStock.deliveryText}</span>
+      </div>
+    )
+  }
+
   if (firstWithStock.electronicLicense) {
     return (
       <div className="mt-3 flex items-center gap-2 text-sm">

@@ -1,3 +1,4 @@
+import { getBradyStock } from './brady-offers'
 import { lookupStock as ingramLookup } from '@/lib/ingram'
 import { lookupStock as bluestarLookup } from '@/lib/bluestar'
 import { lookupStock as jarltechLive } from '@/lib/jarltech'
@@ -123,6 +124,17 @@ export async function lookupUnifiedStock(
   showDebug = false,
   opcje: { maxWiekCacheMs?: number; daneDystrybutora?: boolean; tylkoCache?: boolean } = {}
 ): Promise<StockResponse> {
+  // Ceny Brady zatwierdzone z cennika: wspólne dla SSR, API i wyceny koszyka.
+  // Mieszane zapytanie zachowuje kolejność i dotychczasowe źródła pozostałych PN.
+  const bradyRows = new Map(partNumbers.map(pn => [pn, getBradyStock(pn)] as const))
+  if (Array.from(bradyRows.values()).some(Boolean) && !opcje.daneDystrybutora) {
+    const otherPNs = partNumbers.filter(pn => !bradyRows.get(pn))
+    const other = otherPNs.length ? await lookupUnifiedStock(otherPNs, showDebug, opcje) : undefined
+    const otherRows = new Map((other?.body.results ?? []).map(row => [row.partNumber, row]))
+    const results = partNumbers.map(pn => bradyRows.get(pn) ?? otherRows.get(pn)).filter((row): row is StockInfo => !!row)
+    return stockResponse({ ...other?.body, results, count: results.length, found: results.filter(row => row.found).length,
+      _source: other ? 'mixed-brady-offers' : 'brady-offers' }, { headers: other?.headers })
+  }
   const regulyLicencji = (wiersz: StockInfo) => { if (!opcje.daneDystrybutora) nalozRegulyLicencji(wiersz) }
   // Dystrybutorzy bez API: jeśli cały request dotyczy ręcznie utrzymywanych
   // stanów, odpowiedz od razu i nie czekaj na integracje zewnętrzne.

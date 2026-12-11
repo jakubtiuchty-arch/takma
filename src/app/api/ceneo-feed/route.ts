@@ -1,3 +1,4 @@
+import { getBradyOffer, getBradyStock } from '@/lib/brady-offers'
 import { NextResponse } from 'next/server'
 import { przeliczCeneSato, rolekWKartonieSato } from '@/lib/sato-karton'
 import {
@@ -214,6 +215,7 @@ interface StockRow {
   totalStock: number
   found: boolean
   electronicLicense?: boolean
+  supplierOrder?: boolean
 }
 
 export async function GET() {
@@ -270,7 +272,8 @@ export async function GET() {
     if (seenIds.has(c.id)) continue
     // Karta albo wariant na zapytanie (edycje Enterprise): bez ceny, więc i bez oferty.
     if (czyNaZapytanie(c.product, c.pn)) continue
-    const sc = stockMap.get(c.pn)
+    const bradyOffer = getBradyOffer(c.pn)
+    const sc = getBradyStock(c.pn) ?? stockMap.get(c.pn)
 
     // Cena netto: live ze StockCache (preferowana) → fallback priceFrom (statyczna).
     const liveNet = sc?.found && sc.price && sc.price > 0
@@ -282,10 +285,10 @@ export async function GET() {
     const availRaw = sc?.found ? sc.availability : (c.variant?.availability ?? c.product.availability)
     if (availRaw === 'unavailable') continue
     // Gdy mamy live stan — wymagamy realnej dostępności (nie płacimy CPC za braki).
-    if (sc?.found && sc.totalStock <= 0 && !sc.electronicLicense) continue
+    if (sc?.found && sc.totalStock <= 0 && !sc.electronicLicense && !sc.supplierOrder) continue
 
     const priceBrutto = Math.round(liveNet * CENEO_MARKUP * VAT * 100) / 100
-    const avail = availabilityMap[availRaw] ?? 99
+    const avail = bradyOffer ? (bradyOffer.delivery === '7-14' ? 14 : 90) : availabilityMap[availRaw] ?? 99
 
     const manufacturer = getManufacturerById(c.product.manufacturerId)
     const brand = manufacturer?.name || ''

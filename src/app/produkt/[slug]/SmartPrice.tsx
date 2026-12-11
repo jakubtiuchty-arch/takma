@@ -64,6 +64,7 @@ export default function SmartPrice({ product, badge }: SmartPriceProps) {
   // Pozycja na zapytanie nie pokazuje stanu: o dostępności informujemy w odpowiedzi na zapytanie.
   const hasStockData = !loading && stock?.found && !naZapytanie
   const licencja = !!hasStockData && !!stock!.electronicLicense
+  const zamowienieDostawcy = !!hasStockData && !!stock!.supplierOrder
   // Karta licencji e-mailem: zamiast paska kosztu kuriera informacja o kodzie e-mailem (dostawa 0 zł).
   const kartaLicencji = czyLicencjaElektroniczna(product)
 
@@ -85,7 +86,7 @@ export default function SmartPrice({ product, badge }: SmartPriceProps) {
     : undefined
   const cartonPerRoll = cartonPerRollRaw ? Math.round(cartonPerRollRaw * 100) / 100 : undefined
   // Wariant niedostępny (brak stanu PL/EU/w drodze) → bez opcji kartonu (koszyk wyłączony).
-  const variantUnavailable = !!hasStockData && !licencja && stock!.stockPL === 0 && stock!.stockDE === 0 && stock!.inDelivery === 0
+  const variantUnavailable = !!hasStockData && !licencja && !zamowienieDostawcy && stock!.stockPL === 0 && stock!.stockDE === 0 && stock!.inDelivery === 0
   // Taśmy SATO: sprzedaż tylko w kartonach — `price` to już cena kartonu, bez osobnej opcji kartonu.
   const rolekSato = rolekWKartonieSatoKlient(product.manufacturerId, displayedPn)
   const showCarton = !rolekSato && !!(cartonQty && cartonQty > 1 && cartonPerRoll) && !variantUnavailable
@@ -152,7 +153,7 @@ export default function SmartPrice({ product, badge }: SmartPriceProps) {
         ) : (
           <span className="text-lg sm:text-xl font-medium text-gray-700">Cena na zapytanie</span>
         )}
-        {price && <span className="text-sm text-gray-500">netto{product.subcategoryIds?.includes('etykiety-rfid') ? ' / rolka' : hasTiers || isPack ? ` / ${unit}` : ''}</span>}
+        {price && <span className="text-sm text-gray-500">netto{product.manufacturerId === 'brady' && product.categoryId === 'materialy-eksploatacyjne' ? ' / opak.' : product.subcategoryIds?.includes('etykiety-rfid') ? ' / rolka' : hasTiers || isPack ? ` / ${unit}` : ''}</span>}
         {DEVICE_CATEGORIES.has(product.categoryId) && <PriceTooltip />}
       </div>
       {/* Taśmy SATO: cena dotyczy kartonu — liczba rolek i cena za rolkę pod ceną */}
@@ -236,7 +237,13 @@ export default function SmartPrice({ product, badge }: SmartPriceProps) {
         </div>
       )}
       {/* Licencja e-mailem nie ma stanów magazynowych — sposób dostawy pokazuje wiersz dostawy niżej. */}
-      {hasStockData && !licencja && (
+      {hasStockData && zamowienieDostawcy && (
+        <div className="mt-3 flex items-center gap-2 text-sm text-gray-700">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-green-500" />
+          <span>{stock!.deliveryText}</span>
+        </div>
+      )}
+      {hasStockData && !licencja && !zamowienieDostawcy && (
         <div className="mt-3 space-y-1.5">
           {/* Taśmy SATO: stan u dystrybutora jest w kartonach (ta sama jednostka co cena). */}
           {stock!.stockPL > 0 && (

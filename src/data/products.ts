@@ -1,3 +1,4 @@
+import { withBradyOffers } from '../lib/brady-offers'
 import { satoIndustrialProducts } from './sato-industrial-products'
 import { newlandApprovedProducts } from './newland-approved-2026-10'
 import { octoberLaunchProducts } from './product-launches-2026-10'
@@ -96095,6 +96096,7 @@ for (const id of ["zebra-battery-hc2l5l", "zebra-cable-usbc-et4x", "zebra-tc201-
 }
 
 export const products: Product[] = rawProductList
+  .map(withBradyOffers)
   .filter((p) => !OLD_TT_PRODUCT_IDS.has(p.id) && !OLD_RIBBON_IDS.has(p.id))
   .sort((a, b) => Number(!!a.comingSoon) - Number(!!b.comingSoon))
   .map((p) => ({

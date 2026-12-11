@@ -34,6 +34,7 @@ export interface StockInfo {
   availability: 'available' | 'on-order' | 'unavailable'
   deliveryText: string
   lastSync: string
+  supplierOrder?: boolean // Towar zamawiany u dostawcy z podanym terminem, bez fikcyjnego stanu.
   electronicLicense?: boolean // Licencja e-mailem: dostępna mimo zerowego stanu (lib/licencje)
   // Dystrybutor nie odpowiedział (429, timeout, cooldown) — to nie jest „nie ma takiego PN”.
   // Wynik z tym polem nie może nadpisać dobrej ceny w StockCache.

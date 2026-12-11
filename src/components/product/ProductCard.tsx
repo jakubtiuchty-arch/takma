@@ -128,10 +128,12 @@ export default function ProductCard({ product, variant = 'grid', showDualButtons
   const czasWysylki = (() => {
     if (stockLoading || !anyFound) return null
     let pl = 0, de = 0, wDrodze = 0, licencja = false
+    let terminDostawcy: string | undefined
     for (const pn of partNumbers) {
       const stan = stockData.get(pn)
       if (!stan?.found) continue
       if (stan.electronicLicense) licencja = true
+      if (stan.supplierOrder) terminDostawcy = stan.deliveryText
       pl += stan.stockPL || 0
       de += stan.stockDE || 0
       wDrodze += stan.inDelivery || 0
@@ -139,6 +141,7 @@ export default function ProductCard({ product, variant = 'grid', showDualButtons
     if (licencja) return LICENCJA_DOSTAWA
     if (pl > 0) return 'wysyłka 24 h'
     if (de > 0) return 'wysyłka 2–3 dni'
+    if (terminDostawcy) return terminDostawcy.replace('Dostępny — ', '')
     if (wDrodze > 0) return 'w dostawie'
     return null
   })()
@@ -356,6 +359,8 @@ export default function ProductCard({ product, variant = 'grid', showDualButtons
               <span className="text-xs text-gray-500 ml-0.5 sm:ml-1">
                 {kartonSato
                   ? 'netto/karton'
+                  : product.manufacturerId === 'brady' && product.categoryId === 'materialy-eksploatacyjne'
+                  ? 'netto/opak.'
                   : product.subcategoryIds?.includes('karty-plastikowe')
                   ? 'netto/opak.'
                   : product.priceTiers

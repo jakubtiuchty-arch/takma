@@ -1,3 +1,4 @@
+import { getBradyOffer, getBradyStock } from '@/lib/brady-offers'
 import { NextResponse } from 'next/server'
 import { przeliczCeneSato, rolekWKartonieSato } from '@/lib/sato-karton'
 import {
@@ -79,6 +80,7 @@ function buildItem(opts: {
   googleProductCategory?: string
   /** Licencja e-mailem: dostawa 0 zł zamiast stawek kuriera z ustawień konta Merchant Center */
   bezDostawy?: boolean
+  handlingDays?: { min: number; max: number }
 }): string {
   const lines = [
     '    <item>',
@@ -98,6 +100,10 @@ function buildItem(opts: {
   if (opts.productType) lines.push(`      <g:product_type>${escapeXml(opts.productType)}</g:product_type>`)
   if (opts.googleProductCategory) lines.push(`      <g:google_product_category>${opts.googleProductCategory}</g:google_product_category>`)
   if (opts.bezDostawy) lines.push('      <g:shipping><g:country>PL</g:country><g:price>0.00 PLN</g:price></g:shipping>')
+  if (opts.handlingDays) {
+    lines.push(`      <g:min_handling_time>${opts.handlingDays.min}</g:min_handling_time>`)
+    lines.push(`      <g:max_handling_time>${opts.handlingDays.max}</g:max_handling_time>`)
+  }
   lines.push('    </item>')
   return lines.join('\n')
 }
@@ -115,6 +121,7 @@ interface StockRow {
   totalStock: number
   found: boolean
   electronicLicense?: boolean
+  supplierOrder?: boolean
 }
 
 /** Kategoria z taksonomii Google (identyfikator). 952 = Artykuły biurowe > Sprzęt biurowy > Drukarki do etykiet,
@@ -275,7 +282,10 @@ export async function GET() {
     if (seenPns.has(c.pn)) continue
     // Karta albo wariant na zapytanie (edycje Enterprise) nie trafia do Merchant Center.
     if (czyNaZapytanie(c.product, c.pn)) continue
-    const sc = stockMap.get(c.pn)
+    const bradyOffer = getBradyOffer(c.pn)
+    // Bez końcowego terminu nie deklarujemy szybkości wysyłki w Merchant Center.
+    if (bradyOffer?.delivery === 'over30') continue
+    const sc = getBradyStock(c.pn) ?? stockMap.get(c.pn)
     const liveNet = sc?.found && sc.price && sc.price > 0
       ? sc.price
       : (c.variant?.priceFrom ?? c.product.priceFrom)
@@ -283,7 +293,7 @@ export async function GET() {
 
     const availRaw = sc?.found ? sc.availability : (c.variant?.availability ?? c.product.availability)
     if (availRaw === 'unavailable') continue
-    if (sc?.found && sc.totalStock <= 0 && !sc.electronicLicense) continue
+    if (sc?.found && sc.totalStock <= 0 && !sc.electronicLicense && !sc.supplierOrder) continue
 
     const priceGross = (Math.round(liveNet * VAT * 100) / 100).toFixed(2)
     const availability = availabilityMap[availRaw] || 'in_stock'
@@ -336,6 +346,7 @@ export async function GET() {
       productType,
       googleProductCategory: kategoriaGoogle(c.product),
       bezDostawy: czyLicencjaElektroniczna(c.product),
+      handlingDays: bradyOffer ? bradyOffer.delivery === '30' ? { min: 30, max: 30 } : { min: 7, max: 14 } : undefined,
     }))
     seenPns.add(c.pn)
   }

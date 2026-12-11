@@ -8,6 +8,7 @@ import { Product } from '@/data/products'
 import type { StockInfo as StockResult } from '@/lib/ingram'
 import { timeoutSignal } from '@/lib/timeout-signal'
 import { activePromo } from '@/data/promos'
+import { getBradyCatalogStock } from '@/lib/brady-offers'
 import { getMagicardStock } from '@/lib/magicard-offer'
 import { selectProductVariant } from '@/lib/product-variant-offers'
 import { czyDodatekLicencji, czyNaZapytanie } from '@/lib/licencje'
@@ -76,7 +77,7 @@ export function SmartPriceProvider({
 
   const partNumbers = useMemo(() => allVariants.map(v => v.partNumber), [allVariants])
   const manualStockData = useMemo(() => {
-    const rows = getMagicardStock(product)
+    const rows = getMagicardStock(product) ?? getBradyCatalogStock(product)
     return rows ? new Map(rows.map(row => [row.partNumber, row])) : undefined
   }, [product])
 

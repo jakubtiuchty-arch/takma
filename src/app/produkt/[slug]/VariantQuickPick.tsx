@@ -17,7 +17,7 @@ export default function VariantQuickPick({ variants, quoteOnly }: { variants: Pr
   const isOut = (pn: string) => {
     const s = stockData.get(pn)
     // Licencja e-mailem ma zerowy stan, a jest do kupienia (lib/licencje).
-    return !loading && !!s?.found && !s.electronicLicense && s.totalStock <= 0
+    return !loading && !!s?.found && !s.electronicLicense && !s.supplierOrder && s.totalStock <= 0
   }
   return (
     <div className="lg:hidden mb-5">
