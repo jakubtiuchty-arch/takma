@@ -5,7 +5,7 @@ export const bradyPa45Products: Product[] = [
     "id": "brady-pa45",
     "slug": "brady-pa45",
     "name": "Brady PA45",
-    "seoH1": "Brady PA45 — PA45S / PA45L",
+    "seoH1": "Brady PA45",
     "seoTitle": "Brady PA45 (Honeywell) — drukarka mobilna PA45S / PA45L",
     "seoDescription": "Brady PA45 (Honeywell): mobilna drukarka etykiet 203 dpi, do 108 mm. Porównaj 6 wersji PA45S i PA45L: Bluetooth, Wi-Fi i linerless. Ceny, baterie i akcesoria.",
     "shortDescription": "Mobilna drukarka termiczna 4 cale: 203 dpi, do 127 mm/s i 108 mm szerokości druku. PA45S na rolki 58 mm, PA45L na 68 mm. Bluetooth lub Wi-Fi; linerless według PN.",
