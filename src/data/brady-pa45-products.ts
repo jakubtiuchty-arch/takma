@@ -88,7 +88,7 @@ export const bradyPa45Products: Product[] = [
         "value": "512 MB SDRAM / 4 GB Flash"
       },
       {
-        "name": "Łączność",
+        "name": "Interfejsy",
         "value": "USB 2.0, Bluetooth 5.4 Classic + BLE, NFC do parowania; Wi-Fi 6/6E w PN D02"
       },
       {
@@ -104,16 +104,16 @@ export const bradyPa45Products: Product[] = [
         "value": "USB-C PD 3.0; zgodny zasilacz i przewód dobierane osobno"
       },
       {
-        "name": "Szczelność",
+        "name": "Klasa ochrony",
         "value": "IP54"
       },
       {
-        "name": "Test upadku",
+        "name": "Odporność na upadki",
         "value": "1,8 m według MIL-STD-810H; 1000 upadków obrotowych z 0,5 m"
       },
       {
         "name": "Temperatura pracy",
-        "value": "−20°C do +55°C"
+        "value": "-20°C do +55°C"
       },
       {
         "name": "Wymiary PA45S / PA45L",

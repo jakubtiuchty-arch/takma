@@ -2595,3 +2595,33 @@ categoryFilters['programy-do-etykiet'] = [
     { value: 'Na liczbę drukarek', slugs: ['bartender-professional', 'bartender-automation', 'bartender-enterprise', 'bartender-cloud', 'loftware-cloud-designer', 'loftware-cloud-essentials', 'loftware-cloud-business'] },
   ] },
 ]
+
+// Nowe rodziny PA45 i HC201 / HC501 są dostępne także z filtrów kategorii.
+for (const page of ['mobilne-drukarki-etykiet', 'termiczne-drukarki-etykiet']) {
+  const manufacturer = categoryFilters[page]?.find(filter => filter.specKey === 'producent')
+  if (manufacturer?.derived && !manufacturer.derived.some(rule => rule.manufacturer === 'brady')) {
+    manufacturer.derived.push({ value: 'Brady', manufacturer: 'brady' })
+  }
+}
+for (const filter of categoryFilters['terminale-dla-sluzby-zdrowia']) {
+  if (!['lacznosc', 'alarm'].includes(filter.specKey)) continue
+  for (const rule of filter.derived ?? []) {
+    rule.slugs = Array.from(new Set([...(rule.slugs ?? []), 'zebra-hc201', 'zebra-hc501']))
+  }
+}
+const hcAccessoryModel = categoryFilters['akcesoria-do-terminali'].find(filter => filter.specKey === 'model')
+if (hcAccessoryModel?.derived) {
+  // HC201 nie jest numerem HC20 — granica słowa chroni starszą rodzinę przed fałszywym dopasowaniem.
+  for (const rule of hcAccessoryModel.derived) {
+    if (rule.value !== 'Zebra HC20 / HC25 / HC50 / HC55') continue
+    if (rule.pattern) rule.pattern = 'HC[25][05]\\b'
+    if (rule.namePattern) rule.namePattern = 'HC[25][05]\\b'
+  }
+  hcAccessoryModel.derived.push(
+    { value: 'Zebra HC201 / HC501', pattern: 'HC(?:201|501)\\b', specs: ['Kompatybilność', 'Zgodność', 'Dodatkowa zgodność'] },
+    { value: 'Zebra HC201 / HC501', namePattern: 'HC(?:201|501)\\b' },
+  )
+}
+categoryFilters['akcesoria-do-drukarek-etykiet'].find(filter => filter.specKey === 'drukarka')?.derived?.push(
+  { value: 'Brady PA45', namePattern: 'PA45' },
+)

@@ -40,11 +40,11 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "6 GB RAM / 64 GB Flash lub 8 GB / 128 GB, według PN"
       },
       {
-        "name": "Ekran",
-        "value": "6 cali, 2160 × 1080 pikseli, LED; 450 nitów"
+        "name": "Wyświetlacz",
+        "value": "6\", 2160 × 1080 pikseli, LED; 450 nitów"
       },
       {
-        "name": "Skaner w konfiguracjach z tabeli",
+        "name": "Skaner",
         "value": "SR500, kody 1D i 2D; biały oświetlacz, zielony celownik LED"
       },
       {
@@ -68,7 +68,7 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "Wi-Fi 7, pasma 2,4 / 5 / 6 GHz; dostępność pasm według regionu"
       },
       {
-        "name": "Sieć komórkowa",
+        "name": "WWAN",
         "value": "5G tylko w wersjach HC201G; wersje HC2010 bez modemu"
       },
       {
@@ -96,11 +96,11 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "Skanowanie, PTT, głośność, czerwony Duress; funkcje wymagają konfiguracji"
       },
       {
-        "name": "Szczelność",
+        "name": "Klasa ochrony",
         "value": "IP65 i IP68 według IEC 60529"
       },
       {
-        "name": "Test upadku",
+        "name": "Odporność na upadki",
         "value": "1,22 m na płytki na betonie w zakresie −10°C do +50°C"
       },
       {
@@ -109,7 +109,7 @@ export const zebraHc201Hc501Products: Product[] = [
       },
       {
         "name": "Temperatura pracy",
-        "value": "−10°C do +50°C"
+        "value": "-10°C do +50°C"
       },
       {
         "name": "Wymiary",
@@ -352,11 +352,11 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "8 GB LPDDR5 RAM / 128 GB UFS 3.1 Flash"
       },
       {
-        "name": "Ekran",
-        "value": "6 cali, 2160 × 1080 pikseli, LED; 600 nitów"
+        "name": "Wyświetlacz",
+        "value": "6\", 2160 × 1080 pikseli, LED; 600 nitów"
       },
       {
-        "name": "Skaner w konfiguracjach z tabeli",
+        "name": "Skaner",
         "value": "SR500, kody 1D i 2D; biały oświetlacz, zielony celownik LED"
       },
       {
@@ -380,7 +380,7 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "Wi-Fi 7, pasma 2,4 / 5 / 6 GHz; dostępność pasm według regionu"
       },
       {
-        "name": "Sieć komórkowa",
+        "name": "WWAN",
         "value": "5G tylko w wersjach HC501G; wersje HC5010 bez modemu"
       },
       {
@@ -408,11 +408,11 @@ export const zebraHc201Hc501Products: Product[] = [
         "value": "Skanowanie, PTT, głośność, czerwony Duress; funkcje wymagają konfiguracji"
       },
       {
-        "name": "Szczelność",
+        "name": "Klasa ochrony",
         "value": "IP65 i IP68 według IEC 60529"
       },
       {
-        "name": "Test upadku",
+        "name": "Odporność na upadki",
         "value": "1,22 m na płytki na betonie w zakresie −10°C do +50°C"
       },
       {
@@ -421,7 +421,7 @@ export const zebraHc201Hc501Products: Product[] = [
       },
       {
         "name": "Temperatura pracy",
-        "value": "−10°C do +50°C"
+        "value": "-10°C do +50°C"
       },
       {
         "name": "Wymiary",
